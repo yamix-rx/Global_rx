@@ -28,7 +28,9 @@ interface VideoInfo {
   calidadesDisponibles?: string[];
 }
 
-type CalidadPorVideo = Record<string, string>;\n\nconst API_BASE = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\\/$/, '');
+type CalidadPorVideo = Record<string, string>;
+
+const API_BASE = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\/$/, '');
 
 // =========================================================
 // FUNCIONES AUXILIARES
