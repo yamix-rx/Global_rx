@@ -28,7 +28,7 @@ interface VideoInfo {
   calidadesDisponibles?: string[];
 }
 
-type CalidadPorVideo = Record<string, string>;
+type CalidadPorVideo = Record<string, string>;\n\nconst API_BASE = (process.env.NEXT_PUBLIC_BACKEND_URL || '').replace(/\\/$/, '');
 
 // =========================================================
 // FUNCIONES AUXILIARES
@@ -174,7 +174,7 @@ export default function Home() {
       setConsultandoVersion(true);
 
       try {
-        const respuesta = await fetch('/api/actualizar', {
+        const respuesta = await fetch(`${API_BASE}/api/actualizar`, {
           method: 'GET',
           cache: 'no-store'
         });
@@ -441,7 +441,7 @@ export default function Home() {
     setCalidadesPorVideo({});
 
     try {
-      const respuesta = await fetch('/api/verificar', {
+      const respuesta = await fetch(`${API_BASE}/api/verificar`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -606,7 +606,7 @@ export default function Home() {
       });
 
       const res = await fetch(
-        `/api/descargar?${parametros.toString()}`,
+        `${API_BASE}/api/descargar?${parametros.toString()}`,
         {
           cache: 'no-store'
         }
@@ -644,7 +644,7 @@ export default function Home() {
         async () => {
           try {
             const statusRes = await fetch(
-              `/api/descargar?action=progress&id=${encodeURIComponent(jobId)}`,
+              `${API_BASE}/api/descargar/progress?id=${encodeURIComponent(jobId)}`,
               {
                 cache: 'no-store'
               }
@@ -692,7 +692,7 @@ export default function Home() {
               setProgreso(100);
 
               const downloadUrl =
-                `/api/descargar?action=download&id=${encodeURIComponent(jobId)}`;
+                `${API_BASE}/api/descargar/download?id=${encodeURIComponent(jobId)}`;
 
               window.location.assign(downloadUrl);
               mostrarMensajeExito(
@@ -780,7 +780,7 @@ export default function Home() {
 
     try {
       const respuesta = await fetch(
-        `/api/descargar?action=cancel&id=${encodeURIComponent(jobActivo)}`,
+        `${API_BASE}/api/descargar/cancel?id=${encodeURIComponent(jobActivo)}`,
         {
           cache: 'no-store'
         }
