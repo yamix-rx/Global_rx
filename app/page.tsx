@@ -347,7 +347,7 @@ export default function Home() {
     setMensajeExito('');
 
     try {
-      const respuesta = await fetch('/api/actualizar', {
+      const respuesta = await fetch(`${API_BASE}/api/actualizar`, {
         method: 'POST',
         cache: 'no-store'
       });
