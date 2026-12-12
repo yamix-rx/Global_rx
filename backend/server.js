@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 import { spawn } from "node:child_process";
-import { URL, isIP } from "node:url";
+import { URL } from "node:url";
+import { isIP } from "node:net";
 import dns from "node:dns/promises";
 import path from "node:path";
 import fs from "node:fs";
